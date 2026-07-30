@@ -1,0 +1,252 @@
+{
+  "$schema": "../../../../../docs/open-source/source-manifest.schema.json",
+  "schemaVersion": "1.0.0",
+  "scenario": {
+    "id": "saas-analytics",
+    "title": "中文 B2B SaaS 客户续费诊断台",
+    "primaryLocale": "zh-CN"
+  },
+  "reviewedAt": "2026-07-29",
+  "adaptationDocument": "./ADAPTATION.md",
+  "sources": [
+    {
+      "id": "recharts",
+      "project": "Recharts",
+      "repository": "https://github.com/recharts/recharts",
+      "defaultBranch": "main",
+      "pinnedCommit": "7baebfe02c196b52d725b82cbbbdc7cb3a235caa",
+      "commitUrl": "https://github.com/recharts/recharts/commit/7baebfe02c196b52d725b82cbbbdc7cb3a235caa",
+      "commitTimestamp": "2025-06-20T21:24:57Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "2.15.4",
+      "adoptionMode": "dependency",
+      "status": "integrated",
+      "package": {
+        "name": "recharts",
+        "declaredVersion": "^2.15.4",
+        "lockedVersion": "2.15.4",
+        "resolved": "https://registry.npmjs.org/recharts/-/recharts-2.15.4.tgz",
+        "integrity": "sha512-UT/q6fwS3c1dHbXv2uFgYJ9BMFHu3fwnd7AYZaEQhXuYQ4hgsxLvsUXzGdKeZrW5xopzDCvuA2N41WJ88I7zIw=="
+      },
+      "upstreamPaths": [
+        "package.json",
+        "LICENSE",
+        "src/chart/LineChart.tsx",
+        "src/chart/BarChart.tsx",
+        "src/chart/AreaChart.tsx",
+        "src/component/ResponsiveContainer.tsx",
+        "src/cartesian/XAxis.tsx",
+        "src/cartesian/YAxis.tsx"
+      ],
+      "usage": {
+        "summaryZh": "复用项目已锁定的公开图表组件 API，呈现收入趋势、客户分层、续费风险和维度下钻结果；不复制 Recharts 内部实现。",
+        "approvedUses": [
+          "通过公开导出的 ResponsiveContainer、LineChart、BarChart、AreaChart、坐标轴、图例与提示组件构建本地确定性图表",
+          "对人民币、百分比、北京时间和中文维度标签进行本地格式化",
+          "通过页面状态驱动筛选、图表点击和下钻路径"
+        ],
+        "prohibitedUses": [
+          "复制 src 目录中的图表、状态或上下文实现到本地",
+          "把图表点击直接等同于业务结论或自动执行动作",
+          "在窄屏固定图表宽度并制造页面级横向滚动"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "MIT License",
+          "spdxExpression": "MIT",
+          "scopeZh": "适用于 Recharts 2.15.4 源码与本项目安装的 recharts npm 包。",
+          "sourcePath": "LICENSE",
+          "sourceUrl": "https://raw.githubusercontent.com/recharts/recharts/7baebfe02c196b52d725b82cbbbdc7cb3a235caa/LICENSE",
+          "localCopy": "./licenses/recharts-MIT.txt",
+          "sha256": "2d3aa48a8d1d3b93093680e8e68d3a64cfb590c3ade377ffcaefc69dac7c2ce5"
+        }
+      ],
+      "licenseConclusionZh": "官方 v2.15.4 标签提交的 package.json 与根 LICENSE 均声明 MIT；本场景只使用已安装包的公开 API，copiedFiles 为空。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 发布标签 + GitHub Commit API + 锁定提交 package.json/许可证 SHA-256 + 本地 package-lock",
+        "branchRef": "refs/tags/v2.15.4",
+        "evidenceUrls": [
+          "https://github.com/recharts/recharts/tree/7baebfe02c196b52d725b82cbbbdc7cb3a235caa",
+          "https://api.github.com/repos/recharts/recharts/commits/7baebfe02c196b52d725b82cbbbdc7cb3a235caa",
+          "https://raw.githubusercontent.com/recharts/recharts/7baebfe02c196b52d725b82cbbbdc7cb3a235caa/package.json"
+        ]
+      }
+    },
+    {
+      "id": "apache-superset",
+      "project": "Apache Superset",
+      "repository": "https://github.com/apache/superset",
+      "defaultBranch": "master",
+      "pinnedCommit": "dac69f9bcde078c5baa7d495bbad4c447294bf68",
+      "commitUrl": "https://github.com/apache/superset/commit/dac69f9bcde078c5baa7d495bbad4c447294bf68",
+      "commitTimestamp": "2026-07-29T05:27:11Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "superset-frontend@0.0.0-dev (master snapshot)",
+      "adoptionMode": "reference-only",
+      "status": "approved",
+      "upstreamPaths": [
+        "superset-frontend/src/dashboard/components/nativeFilters/",
+        "superset-frontend/src/dashboard/components/nativeFilters/FilterBar/CrossFilters/",
+        "superset-frontend/src/dashboard/components/gridComponents/",
+        "superset-frontend/src/dashboard/components/DashboardBuilder/",
+        "superset-frontend/src/explore/components/DataTableControl/",
+        "superset-frontend/package.json",
+        "LICENSE.txt",
+        "NOTICE"
+      ],
+      "usage": {
+        "summaryZh": "只研究成熟 BI 产品中全局筛选、交叉筛选、仪表盘网格、图表到明细和探索上下文的组织方式，并以原创中文 SaaS 页面重新表达。",
+        "approvedUses": [
+          "观察筛选范围、筛选来源和已生效条件如何保持可见",
+          "观察图表交叉筛选、维度下钻、返回上层与明细表之间的上下文连续性",
+          "把通用分析心智模型转译为订阅收入、续费、席位利用率、客户健康度等中文 B2B SaaS 指标"
+        ],
+        "prohibitedUses": [
+          "复制 Superset React、Redux、图表插件、样式、测试、翻译、服务端或构建配置",
+          "安装 Superset 前端工作区或把其 React 18、React Router 5 和完整数据平台依赖迁入当前应用",
+          "使用 Apache Superset 名称、Logo、截图或示例数据暗示官方背书"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "Apache License 2.0",
+          "spdxExpression": "Apache-2.0",
+          "scopeZh": "适用于锁定提交的 Apache Superset 仓库；根 LICENSE.txt 还列出字体子组件的 OFL-1.1 条款，本场景未复制任何上游文件或素材。",
+          "sourcePath": "LICENSE.txt",
+          "sourceUrl": "https://raw.githubusercontent.com/apache/superset/dac69f9bcde078c5baa7d495bbad4c447294bf68/LICENSE.txt",
+          "localCopy": "./licenses/apache-superset-Apache-2.0.txt",
+          "sha256": "ff254eb676d6ed2b36f26a74e7c50411cd57e11823f3e91004ffe48fcfd273cf"
+        }
+      ],
+      "licenseConclusionZh": "GitHub 官方仓库识别为 Apache-2.0，根 LICENSE.txt 包含完整 Apache 2.0 文本及子组件声明，仓库另有 NOTICE；当前严格 reference-only。若以后复制代码或素材，必须逐文件复核适用条款并保留必要的许可证、变更说明、NOTICE 与归属。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 默认分支 + GitHub Repository/Commit API + 锁定提交 package.json、LICENSE.txt 与 NOTICE 核验",
+        "branchRef": "refs/heads/master",
+        "evidenceUrls": [
+          "https://github.com/apache/superset/tree/dac69f9bcde078c5baa7d495bbad4c447294bf68",
+          "https://api.github.com/repos/apache/superset/commits/dac69f9bcde078c5baa7d495bbad4c447294bf68",
+          "https://raw.githubusercontent.com/apache/superset/dac69f9bcde078c5baa7d495bbad4c447294bf68/superset-frontend/package.json",
+          "https://raw.githubusercontent.com/apache/superset/dac69f9bcde078c5baa7d495bbad4c447294bf68/NOTICE"
+        ]
+      }
+    },
+    {
+      "id": "tremor-raw",
+      "project": "Tremor Raw",
+      "repository": "https://github.com/tremorlabs/tremor",
+      "defaultBranch": "main",
+      "pinnedCommit": "ca4d588f47820ff3d514d37fa4ee08a4222dec11",
+      "commitUrl": "https://github.com/tremorlabs/tremor/commit/ca4d588f47820ff3d514d37fa4ee08a4222dec11",
+      "commitTimestamp": "2025-10-10T13:08:21Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "tremor-raw@0.0.0 (private source app)",
+      "adoptionMode": "reference-only",
+      "status": "evaluated",
+      "upstreamPaths": [
+        "src/components/AreaChart/",
+        "src/components/BarChart/",
+        "src/components/LineChart/",
+        "src/components/DonutChart/",
+        "src/components/CategoryBar/",
+        "src/components/Card/",
+        "src/components/Table/",
+        "src/components/Tabs/",
+        "package.json",
+        "LICENSE"
+      ],
+      "usage": {
+        "summaryZh": "只评估分析卡片、图表、表格与导航的简洁组合方式；页面不会安装或复制 Tremor Raw 源码。",
+        "approvedUses": [
+          "观察指标卡、趋势图、分布图、明细表之间的视觉层级和留白",
+          "观察图表色彩、图例、提示和空状态如何减少分析噪声",
+          "用现有 Recharts、Ant Design 6 与项目样式原创实现中文 SaaS 经营语义"
+        ],
+        "prohibitedUses": [
+          "复制 src/components 下的 React、Tailwind、Radix 或 Recharts 封装",
+          "将 React 18、Tailwind 4、Vite 5 的私有源码应用当作可直接安装的组件包",
+          "复制 Tremor 品牌、文档示例、图表数据、截图或设计令牌"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "Apache License 2.0 with bundled component notices",
+          "spdxExpression": "Apache-2.0",
+          "scopeZh": "根许可证以 Apache-2.0 覆盖 Tremor Raw，并列出部分 UI 子组件所含的 MIT 来源；当前只参考图表与信息层级，不复制任何文件。",
+          "sourcePath": "LICENSE",
+          "sourceUrl": "https://raw.githubusercontent.com/tremorlabs/tremor/ca4d588f47820ff3d514d37fa4ee08a4222dec11/LICENSE",
+          "localCopy": "./licenses/tremor-raw-Apache-2.0.txt",
+          "sha256": "6e43333ff4b171baacff233a3672365923eb688bf7ce8724eac42868bc4a08eb"
+        }
+      ],
+      "licenseConclusionZh": "官方仓库元数据识别为 Apache-2.0；根 LICENSE 还明确列出若干含 MIT 来源的 UI 子组件。当前 reference-only 且 copiedFiles 为空；未来若移植任何组件，必须先对目标文件逐一确认 Apache/MIT 来源边界并保留归属。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 默认分支 + GitHub Repository/Commit/Tree API + 锁定提交 package.json 与许可证 SHA-256",
+        "branchRef": "refs/heads/main",
+        "evidenceUrls": [
+          "https://github.com/tremorlabs/tremor/tree/ca4d588f47820ff3d514d37fa4ee08a4222dec11",
+          "https://api.github.com/repos/tremorlabs/tremor/commits/ca4d588f47820ff3d514d37fa4ee08a4222dec11",
+          "https://raw.githubusercontent.com/tremorlabs/tremor/ca4d588f47820ff3d514d37fa4ee08a4222dec11/package.json"
+        ]
+      }
+    },
+    {
+      "id": "ant-design-pro",
+      "project": "Ant Design Pro",
+      "repository": "https://github.com/ant-design/ant-design-pro",
+      "defaultBranch": "master",
+      "pinnedCommit": "bb40867ae3ef943e06e48da6911ccc5900e638a1",
+      "commitUrl": "https://github.com/ant-design/ant-design-pro/commit/bb40867ae3ef943e06e48da6911ccc5900e638a1",
+      "commitTimestamp": "2026-07-15T01:57:02Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "6.0.2",
+      "adoptionMode": "minimal-port/reference",
+      "status": "approved",
+      "upstreamPaths": [
+        "src/pages/dashboard/analysis/",
+        "src/pages/dashboard/monitor/",
+        "src/pages/dashboard/workplace/",
+        "package.json",
+        "LICENSE"
+      ],
+      "usage": {
+        "summaryZh": "参考与当前 React 19、Ant Design 6 技术栈接近的企业后台页面层级和分析页节奏；本场景只保留通用结构经验。",
+        "approvedUses": [
+          "分析页从关键指标、主趋势、构成分布到明细列表的阅读顺序",
+          "指标卡、日期范围、渠道或区域切换与图表反馈的布局关系",
+          "完成 copiedFiles 登记后可审计的少量结构移植"
+        ],
+        "prohibitedUses": [
+          "整体复制分析页、监控页、Mock 数据、Umi 路由、服务或构建配置",
+          "为复刻上游页面而新增 @ant-design/plots、ProComponents 预发布版本或其他依赖",
+          "复制上游品牌、账号、示例指标、文案或视觉资产"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "MIT License",
+          "spdxExpression": "MIT",
+          "scopeZh": "适用于锁定提交中的 Ant Design Pro 仓库内容。",
+          "sourcePath": "LICENSE",
+          "sourceUrl": "https://raw.githubusercontent.com/ant-design/ant-design-pro/bb40867ae3ef943e06e48da6911ccc5900e638a1/LICENSE",
+          "localCopy": "./licenses/ant-design-pro-MIT.txt",
+          "sha256": "cfbae8403f6bcee54d29b812ba00760838c86abad9a7cc154a7e892b779e916e"
+        }
+      ],
+      "licenseConclusionZh": "官方根 LICENSE 与 package.json 均声明 MIT；当前 React 19 / Ant Design 6 技术栈兼容方向接近，但上游还依赖独立绘图库与 ProComponents，因此本场景不整页复制、不新增依赖，copiedFiles 为空。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 默认分支 + GitHub Commit/Tree API + 锁定提交 package.json 与许可证 SHA-256",
+        "branchRef": "refs/heads/master",
+        "evidenceUrls": [
+          "https://github.com/ant-design/ant-design-pro/tree/bb40867ae3ef943e06e48da6911ccc5900e638a1",
+          "https://api.github.com/repos/ant-design/ant-design-pro/commits/bb40867ae3ef943e06e48da6911ccc5900e638a1",
+          "https://raw.githubusercontent.com/ant-design/ant-design-pro/bb40867ae3ef943e06e48da6911ccc5900e638a1/package.json"
+        ]
+      }
+    }
+  ]
+}

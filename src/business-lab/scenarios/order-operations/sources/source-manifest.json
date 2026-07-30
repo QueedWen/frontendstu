@@ -1,0 +1,236 @@
+{
+  "$schema": "../../../../../docs/open-source/source-manifest.schema.json",
+  "schemaVersion": "1.0.0",
+  "scenario": {
+    "id": "order-operations",
+    "title": "中文电商订单运营工作台",
+    "primaryLocale": "zh-CN"
+  },
+  "reviewedAt": "2026-07-29",
+  "adaptationDocument": "./ADAPTATION.md",
+  "sources": [
+    {
+      "id": "ant-design-x",
+      "project": "Ant Design X",
+      "repository": "https://github.com/ant-design/x",
+      "defaultBranch": "main",
+      "pinnedCommit": "2c3146a5c9148cff86c49979f3293750ece051a9",
+      "commitUrl": "https://github.com/ant-design/x/commit/2c3146a5c9148cff86c49979f3293750ece051a9",
+      "commitTimestamp": "2026-07-28T07:50:23Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "2.9.0",
+      "adoptionMode": "dependency",
+      "status": "integrated",
+      "package": {
+        "name": "@ant-design/x",
+        "declaredVersion": "^2.9.0",
+        "lockedVersion": "2.9.0",
+        "resolved": "https://registry.npmjs.org/@ant-design/x/-/x-2.9.0.tgz",
+        "integrity": "sha512-m3N2nprrPG/D0n93B/fBFhjpvSaJAb2IDF6w0rX0ycYXSGxtgrJQvqSI33Jhx6gxUHj495zdIzqA1NMFld9iQA=="
+      },
+      "upstreamPaths": [
+        "packages/x/package.json",
+        "packages/x/LICENSE",
+        "packages/x/components/sources/",
+        "packages/x/components/thought-chain/"
+      ],
+      "usage": {
+        "summaryZh": "通过现有锁定依赖的公开组件 API 呈现确定性的 AI 异常依据、处理步骤和人工审批状态。",
+        "approvedUses": [
+          "Sources 与 ThoughtChain 等公开导出",
+          "只基于页面模拟订单数据生成可复核的本地演示内容"
+        ],
+        "prohibitedUses": [
+          "复制 packages/x 内部实现源码到本地",
+          "接入真实模型密钥、客户数据或未经人工确认的自动执行链路"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "MIT License",
+          "spdxExpression": "MIT",
+          "scopeZh": "仅适用于 packages/x，即本项目安装的 @ant-design/x 包；仓库根目录没有统一 LICENSE 文件。",
+          "sourcePath": "packages/x/LICENSE",
+          "sourceUrl": "https://raw.githubusercontent.com/ant-design/x/2c3146a5c9148cff86c49979f3293750ece051a9/packages/x/LICENSE",
+          "localCopy": "./licenses/ant-design-x-MIT.txt",
+          "sha256": "3c82654bb472ebbcacc4c1ff00f94aa8c60c4b7ee011b16bafcbacecc3703458"
+        }
+      ],
+      "licenseConclusionZh": "@ant-design/x@2.9.0 的 package.json 声明 MIT，且同一提交下 packages/x/LICENSE 为完整 MIT 文本；本场景只调用公开 API，不复制包内部源码。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 默认分支 + GitHub Commit API + 锁定提交 raw 文件 SHA-256 + 本地 package-lock",
+        "branchRef": "refs/heads/main",
+        "evidenceUrls": [
+          "https://github.com/ant-design/x/tree/2c3146a5c9148cff86c49979f3293750ece051a9",
+          "https://api.github.com/repos/ant-design/x/commits/2c3146a5c9148cff86c49979f3293750ece051a9"
+        ]
+      }
+    },
+    {
+      "id": "ant-design-pro",
+      "project": "Ant Design Pro",
+      "repository": "https://github.com/ant-design/ant-design-pro",
+      "defaultBranch": "master",
+      "pinnedCommit": "bb40867ae3ef943e06e48da6911ccc5900e638a1",
+      "commitUrl": "https://github.com/ant-design/ant-design-pro/commit/bb40867ae3ef943e06e48da6911ccc5900e638a1",
+      "commitTimestamp": "2026-07-15T01:57:02Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "6.0.2",
+      "adoptionMode": "minimal-port/reference",
+      "status": "approved",
+      "upstreamPaths": [
+        "src/pages/table-list/",
+        "src/pages/list/basic-list/",
+        "src/pages/dashboard/workplace/",
+        "src/components/StandardFormRow/",
+        "src/components/TagSelect/"
+      ],
+      "usage": {
+        "summaryZh": "参考基于 Ant Design 6 的企业后台页面层级、查询区、数据表格、工具栏和列表反馈；当前以信息组织参考为主。",
+        "approvedUses": [
+          "查询—结果—批量操作—详情的任务层级",
+          "高密度表格、筛选收纳、状态反馈和响应式策略",
+          "完成 copiedFiles 登记后的少量可审计结构移植"
+        ],
+        "prohibitedUses": [
+          "整体复制 Ant Design Pro 应用、Umi 路由、服务端 Mock 或构建配置",
+          "复制其品牌、账号、统计数据或示例业务文案",
+          "未更新来源清单就从移动中的默认分支取代码"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "MIT License",
+          "spdxExpression": "MIT",
+          "scopeZh": "适用于锁定提交中的 Ant Design Pro 仓库内容。",
+          "sourcePath": "LICENSE",
+          "sourceUrl": "https://raw.githubusercontent.com/ant-design/ant-design-pro/bb40867ae3ef943e06e48da6911ccc5900e638a1/LICENSE",
+          "localCopy": "./licenses/ant-design-pro-MIT.txt",
+          "sha256": "cfbae8403f6bcee54d29b812ba00760838c86abad9a7cc154a7e892b779e916e"
+        }
+      ],
+      "licenseConclusionZh": "官方仓库根 LICENSE 是 MIT；当前批准参考和可审计的最小移植，但本场景尚未复制任何上游文件。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 默认分支 + GitHub Commit API + 锁定提交 raw 文件 SHA-256",
+        "branchRef": "refs/heads/master",
+        "evidenceUrls": [
+          "https://github.com/ant-design/ant-design-pro/tree/bb40867ae3ef943e06e48da6911ccc5900e638a1",
+          "https://api.github.com/repos/ant-design/ant-design-pro/commits/bb40867ae3ef943e06e48da6911ccc5900e638a1"
+        ]
+      }
+    },
+    {
+      "id": "pro-components",
+      "project": "Ant Design ProComponents",
+      "repository": "https://github.com/ant-design/pro-components",
+      "defaultBranch": "master",
+      "pinnedCommit": "4c1a9ea9deb430770ea6076b070a24acf8a03374",
+      "commitUrl": "https://github.com/ant-design/pro-components/commit/4c1a9ea9deb430770ea6076b070a24acf8a03374",
+      "commitTimestamp": "2026-07-26T10:25:13Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "3.1.14-5 (beta)",
+      "adoptionMode": "reference-only",
+      "status": "evaluated",
+      "upstreamPaths": [
+        "package.json",
+        "src/table/",
+        "demos/table/batch-option.tsx",
+        "demos/table/search.tsx",
+        "demos/table/columns-setting-custom-icon.tsx"
+      ],
+      "usage": {
+        "summaryZh": "只评估 ProTable 的查询、批量选择、列设置与工具栏心智模型；本场景不安装 ProComponents，也不复制其源码或演示。",
+        "approvedUses": [
+          "观察搜索表单与表格状态如何协同",
+          "用现有 Ant Design 6 公开组件原创实现必要交互"
+        ],
+        "prohibitedUses": [
+          "把 npm latest 2.8.10 安装到当前 Ant Design 6 项目；其 peerDependencies 只声明 Ant Design 4/5",
+          "在未单独完成预发布稳定性与包体积验证前采用 3.1.14-5 beta",
+          "复制 src/table 或 demos/table 的实现代码、样式和示例数据"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "MIT License",
+          "spdxExpression": "MIT",
+          "scopeZh": "适用于锁定提交中的 ProComponents 仓库内容；当前仅保存许可证用于评估留档。",
+          "sourcePath": "LICENSE.md",
+          "sourceUrl": "https://raw.githubusercontent.com/ant-design/pro-components/4c1a9ea9deb430770ea6076b070a24acf8a03374/LICENSE.md",
+          "localCopy": "./licenses/pro-components-MIT.txt",
+          "sha256": "eec1c3c6d1b61104bb7bef4186a308fa25c433d6ad7df4931680081b7895a0e5"
+        }
+      ],
+      "licenseConclusionZh": "锁定提交的根 LICENSE.md 与 package.json 均声明 MIT。官方 npm latest 仍面向 Ant Design 4/5，支持 Ant Design 6 的 3.1.14-5 尚为 beta，因此本场景仅评估、未安装、未复制。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 默认分支 + GitHub Commit API + 锁定提交 package.json 与许可证 SHA-256 + npm dist-tag/peerDependencies 核验",
+        "branchRef": "refs/heads/master",
+        "evidenceUrls": [
+          "https://github.com/ant-design/pro-components/tree/4c1a9ea9deb430770ea6076b070a24acf8a03374",
+          "https://api.github.com/repos/ant-design/pro-components/commits/4c1a9ea9deb430770ea6076b070a24acf8a03374",
+          "https://raw.githubusercontent.com/ant-design/pro-components/4c1a9ea9deb430770ea6076b070a24acf8a03374/package.json"
+        ]
+      }
+    },
+    {
+      "id": "saleor-dashboard",
+      "project": "Saleor Dashboard",
+      "repository": "https://github.com/saleor/saleor-dashboard",
+      "defaultBranch": "main",
+      "pinnedCommit": "2b8944da43c5fd2864e92c7adecee0813c8dd944",
+      "commitUrl": "https://github.com/saleor/saleor-dashboard/commit/2b8944da43c5fd2864e92c7adecee0813c8dd944",
+      "commitTimestamp": "2026-07-28T10:33:22Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "3.23.19",
+      "adoptionMode": "reference-only",
+      "status": "approved",
+      "upstreamPaths": [
+        "src/orders/views/OrderList/",
+        "src/orders/views/OrderDetails/",
+        "src/orders/components/OrderListPage/",
+        "src/orders/components/OrderDetailsPage/",
+        "src/orders/components/OrderFulfillmentCard/",
+        "src/orders/components/OrderReturnsRefundsSettingsCard/",
+        "src/orders/containers/OrderOperations.tsx"
+      ],
+      "usage": {
+        "summaryZh": "只研究成熟电商后台中订单列表、详情、履约、退款与高风险操作的任务模型，并以原创中文 React 页面重新表达。",
+        "approvedUses": [
+          "观察列表到详情的连续任务流、订单状态分组和上下文保留",
+          "观察履约、退款、退货等操作如何分层并要求确认",
+          "将通用心智模型转译为人民币、北京时间和国内渠道语义"
+        ],
+        "prohibitedUses": [
+          "复制或翻译 Saleor Dashboard 的 React 源码、样式、测试、GraphQL 查询、素材或演示数据",
+          "使用 Saleor 名称、Logo 或贡献者名称暗示官方背书",
+          "照搬其币种、地址、履约规则或海外业务假设"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "BSD 3-Clause License",
+          "spdxExpression": "BSD-3-Clause",
+          "scopeZh": "适用于锁定提交中的 Saleor Dashboard 仓库内容；当前仅作为信息架构参考。",
+          "sourcePath": "LICENSE",
+          "sourceUrl": "https://raw.githubusercontent.com/saleor/saleor-dashboard/2b8944da43c5fd2864e92c7adecee0813c8dd944/LICENSE",
+          "localCopy": "./licenses/saleor-dashboard-BSD-3-Clause.txt",
+          "sha256": "2723d1248394da475804b33008b525d8f40d0d1a9c12c6f43a200fbf5bac9c56"
+        }
+      ],
+      "licenseConclusionZh": "官方仓库根 LICENSE 与 package.json 均声明 BSD-3-Clause；本场景严格 reference-only。若以后移植代码，必须保留版权、条件和免责声明，且不得用权利人或贡献者名称背书。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 默认分支 + GitHub Commit API + 锁定提交 package.json 与许可证 SHA-256",
+        "branchRef": "refs/heads/main",
+        "evidenceUrls": [
+          "https://github.com/saleor/saleor-dashboard/tree/2b8944da43c5fd2864e92c7adecee0813c8dd944",
+          "https://api.github.com/repos/saleor/saleor-dashboard/commits/2b8944da43c5fd2864e92c7adecee0813c8dd944",
+          "https://raw.githubusercontent.com/saleor/saleor-dashboard/2b8944da43c5fd2864e92c7adecee0813c8dd944/package.json"
+        ]
+      }
+    }
+  ]
+}

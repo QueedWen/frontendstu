@@ -133,13 +133,15 @@ export function FormSection() {
         <TimePicker.RangePicker style={{ width: '100%' }} />
       </ComponentCard>
 
-      <ComponentCard zh="穿梭框" en="Transfer (Ant Design)" vertical>
+      <ComponentCard zh="穿梭框" en="Transfer (Ant Design)" className="md:col-span-2" vertical>
         <Transfer
           dataSource={transferMock}
           titles={['待选', '已选']}
           targetKeys={transferTarget}
           onChange={(keys) => setTransferTarget(keys as string[])}
           render={(item) => item.title}
+          style={{ width: '100%' }}
+          styles={{ section: { flex: '1 1 0', minWidth: 0 } }}
           oneWay
         />
       </ComponentCard>
@@ -156,7 +158,7 @@ export function FormSection() {
       </ComponentCard>
 
       <ComponentCard zh="验证码输入" en="Input OTP (shadcn/ui)" vertical>
-        <InputOTP maxLength={6}>
+        <InputOTP maxLength={6} containerClassName="justify-center">
           <InputOTPGroup>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />

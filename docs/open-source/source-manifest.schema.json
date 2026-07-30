@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:frontendstu:open-source:source-manifest:1",
+  "title": "FrontendStu 开源采用来源清单",
+  "description": "记录业务学习场景采用或参考的开源来源、精确版本、许可证边界和本地改造。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "scenario",
+    "reviewedAt",
+    "adaptationDocument",
+    "sources"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "primaryLocale"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primaryLocale": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(?:-[A-Z]{2})?$"
+        }
+      }
+    },
+    "reviewedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "adaptationDocument": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "project",
+        "repository",
+        "defaultBranch",
+        "pinnedCommit",
+        "commitUrl",
+        "commitTimestamp",
+        "verifiedAt",
+        "versionAtCommit",
+        "adoptionMode",
+        "status",
+        "upstreamPaths",
+        "usage",
+        "copiedFiles",
+        "licenses",
+        "licenseConclusionZh",
+        "verification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "project": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github\\.com/"
+        },
+        "defaultBranch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pinnedCommit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "commitUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "commitTimestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "versionAtCommit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adoptionMode": {
+          "enum": [
+            "dependency",
+            "minimal-port/reference",
+            "reference-only"
+          ]
+        },
+        "status": {
+          "enum": [
+            "evaluated",
+            "approved",
+            "integrated",
+            "retired"
+          ]
+        },
+        "package": {
+          "$ref": "#/$defs/package"
+        },
+        "upstreamPaths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "usage": {
+          "$ref": "#/$defs/usage"
+        },
+        "copiedFiles": {
+          "type": "array",
+          "description": "仅列出实际复制或逐行移植的文件；纯依赖和仅参考来源应为空数组。",
+          "items": {
+            "$ref": "#/$defs/copiedFile"
+          }
+        },
+        "licenses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/license"
+          }
+        },
+        "licenseConclusionZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "adoptionMode": {
+                "const": "dependency"
+              }
+            },
+            "required": [
+              "adoptionMode"
+            ]
+          },
+          "then": {
+            "required": [
+              "package"
+            ]
+          }
+        }
+      ]
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "declaredVersion",
+        "lockedVersion",
+        "resolved",
+        "integrity"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "declaredVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lockedVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolved": {
+          "type": "string",
+          "format": "uri"
+        },
+        "integrity": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summaryZh",
+        "approvedUses",
+        "prohibitedUses"
+      ],
+      "properties": {
+        "summaryZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approvedUses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "prohibitedUses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "copiedFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upstreamPath",
+        "localPath",
+        "changeType"
+      ],
+      "properties": {
+        "upstreamPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "localPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "changeType": {
+          "enum": [
+            "verbatim",
+            "modified",
+            "structure-only"
+          ]
+        },
+        "notesZh": {
+          "type": "string"
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "spdxExpression",
+        "scopeZh",
+        "sourcePath",
+        "sourceUrl",
+        "localCopy",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spdxExpression": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scopeZh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "localCopy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "branchRef",
+        "evidenceUrls"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branchRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceUrls": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}

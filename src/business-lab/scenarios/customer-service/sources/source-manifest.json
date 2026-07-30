@@ -1,0 +1,188 @@
+{
+  "$schema": "../../../../../docs/open-source/source-manifest.schema.json",
+  "schemaVersion": "1.0.0",
+  "scenario": {
+    "id": "customer-service",
+    "title": "中文智能客服协作工作台",
+    "primaryLocale": "zh-CN"
+  },
+  "reviewedAt": "2026-07-29",
+  "adaptationDocument": "./ADAPTATION.md",
+  "sources": [
+    {
+      "id": "ant-design-x",
+      "project": "Ant Design X",
+      "repository": "https://github.com/ant-design/x",
+      "defaultBranch": "main",
+      "pinnedCommit": "2c3146a5c9148cff86c49979f3293750ece051a9",
+      "commitUrl": "https://github.com/ant-design/x/commit/2c3146a5c9148cff86c49979f3293750ece051a9",
+      "commitTimestamp": "2026-07-28T07:50:23Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "2.9.0",
+      "adoptionMode": "dependency",
+      "status": "integrated",
+      "package": {
+        "name": "@ant-design/x",
+        "declaredVersion": "^2.9.0",
+        "lockedVersion": "2.9.0",
+        "resolved": "https://registry.npmjs.org/@ant-design/x/-/x-2.9.0.tgz",
+        "integrity": "sha512-m3N2nprrPG/D0n93B/fBFhjpvSaJAb2IDF6w0rX0ycYXSGxtgrJQvqSI33Jhx6gxUHj495zdIzqA1NMFld9iQA=="
+      },
+      "upstreamPaths": [
+        "packages/x/package.json",
+        "packages/x/LICENSE",
+        "packages/x/components/bubble/",
+        "packages/x/components/sender/",
+        "packages/x/components/actions/",
+        "packages/x/components/sources/",
+        "packages/x/components/thought-chain/"
+      ],
+      "usage": {
+        "summaryZh": "通过公开组件 API 构建 AI 回复草稿、消息流、依据来源和人工审核反馈。",
+        "approvedUses": [
+          "Bubble、Sender、Actions、Sources、ThoughtChain 等公开导出",
+          "中文客服回复草稿和人工确认的本地模拟交互"
+        ],
+        "prohibitedUses": [
+          "复制 packages/x 内部实现源码到本地",
+          "把演示代码中的网络服务、模型密钥或品牌内容带入项目"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "MIT License",
+          "spdxExpression": "MIT",
+          "scopeZh": "仅适用于 packages/x，即本项目安装的 @ant-design/x 包；仓库根目录没有统一 LICENSE 文件。",
+          "sourcePath": "packages/x/LICENSE",
+          "sourceUrl": "https://raw.githubusercontent.com/ant-design/x/2c3146a5c9148cff86c49979f3293750ece051a9/packages/x/LICENSE",
+          "localCopy": "./licenses/ant-design-x-MIT.txt",
+          "sha256": "3c82654bb472ebbcacc4c1ff00f94aa8c60c4b7ee011b16bafcbacecc3703458"
+        }
+      ],
+      "licenseConclusionZh": "@ant-design/x@2.9.0 的 package.json 声明 MIT，且同一提交下 packages/x/LICENSE 为完整 MIT 文本；以依赖方式使用，不复制包内部源码。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 默认分支 + GitHub Commit API + 锁定提交 raw 文件 SHA-256",
+        "branchRef": "refs/heads/main",
+        "evidenceUrls": [
+          "https://github.com/ant-design/x/tree/2c3146a5c9148cff86c49979f3293750ece051a9",
+          "https://api.github.com/repos/ant-design/x/commits/2c3146a5c9148cff86c49979f3293750ece051a9"
+        ]
+      }
+    },
+    {
+      "id": "ant-design-pro",
+      "project": "Ant Design Pro",
+      "repository": "https://github.com/ant-design/ant-design-pro",
+      "defaultBranch": "master",
+      "pinnedCommit": "bb40867ae3ef943e06e48da6911ccc5900e638a1",
+      "commitUrl": "https://github.com/ant-design/ant-design-pro/commit/bb40867ae3ef943e06e48da6911ccc5900e638a1",
+      "commitTimestamp": "2026-07-15T01:57:02Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "6.0.2",
+      "adoptionMode": "minimal-port/reference",
+      "status": "approved",
+      "upstreamPaths": [
+        "src/pages/dashboard/workplace/",
+        "src/pages/list/basic-list/",
+        "src/components/"
+      ],
+      "usage": {
+        "summaryZh": "参考成熟后台的页面层级、列表到详情的组织方式和工作台状态表达；必要时只做可审计的最小结构移植。",
+        "approvedUses": [
+          "工作台外壳、队列、主内容和辅助上下文的布局层级",
+          "列表筛选、详情面板、空状态和异常状态的交互组织",
+          "在 copiedFiles 登记后的少量结构移植"
+        ],
+        "prohibitedUses": [
+          "整体复制 Ant Design Pro 应用、Umi 路由、服务端 Mock 或构建配置",
+          "复制其品牌、示例账号、统计数据或业务文案",
+          "未更新来源清单就从后续分支 HEAD 取代码"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "MIT License",
+          "spdxExpression": "MIT",
+          "scopeZh": "适用于锁定提交中的 Ant Design Pro 仓库内容。",
+          "sourcePath": "LICENSE",
+          "sourceUrl": "https://raw.githubusercontent.com/ant-design/ant-design-pro/bb40867ae3ef943e06e48da6911ccc5900e638a1/LICENSE",
+          "localCopy": "./licenses/ant-design-pro-MIT.txt",
+          "sha256": "cfbae8403f6bcee54d29b812ba00760838c86abad9a7cc154a7e892b779e916e"
+        }
+      ],
+      "licenseConclusionZh": "官方仓库根 LICENSE 是 MIT；当前仅批准参考与最小移植，尚未复制任何上游文件。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 默认分支 + GitHub Commit API + 锁定提交 raw 文件 SHA-256",
+        "branchRef": "refs/heads/master",
+        "evidenceUrls": [
+          "https://github.com/ant-design/ant-design-pro/tree/bb40867ae3ef943e06e48da6911ccc5900e638a1",
+          "https://api.github.com/repos/ant-design/ant-design-pro/commits/bb40867ae3ef943e06e48da6911ccc5900e638a1"
+        ]
+      }
+    },
+    {
+      "id": "chatwoot",
+      "project": "Chatwoot",
+      "repository": "https://github.com/chatwoot/chatwoot",
+      "defaultBranch": "develop",
+      "pinnedCommit": "0751175693f05e9ff05697dc74b212489f074518",
+      "commitUrl": "https://github.com/chatwoot/chatwoot/commit/0751175693f05e9ff05697dc74b212489f074518",
+      "commitTimestamp": "2026-07-28T16:59:32Z",
+      "verifiedAt": "2026-07-29",
+      "versionAtCommit": "4.16.2",
+      "adoptionMode": "reference-only",
+      "status": "approved",
+      "upstreamPaths": [
+        "app/javascript/dashboard/components/ConversationList.vue",
+        "app/javascript/dashboard/components/widgets/conversation/ConversationBox.vue",
+        "app/javascript/dashboard/components/widgets/conversation/ConversationSidebar.vue",
+        "app/javascript/dashboard/components/widgets/conversation/MessagesView.vue",
+        "app/javascript/dashboard/components/widgets/conversation/ReplyBox.vue"
+      ],
+      "usage": {
+        "summaryZh": "只研究客服队列、会话、上下文侧栏、指派、SLA 和回复工作流的任务模型。",
+        "approvedUses": [
+          "观察三栏客服工作台的信息层级和任务流",
+          "用本项目原创 React 代码、中文文案和模拟数据重新表达通用交互模型"
+        ],
+        "prohibitedUses": [
+          "复制或翻译 Chatwoot 的 Vue 源码、样式、测试、素材、品牌或数据",
+          "复制 enterprise/ 下任何文件或复刻仅由企业版提供的实现",
+          "暗示本项目获得 Chatwoot 官方背书"
+        ]
+      },
+      "copiedFiles": [],
+      "licenses": [
+        {
+          "name": "Chatwoot root license (MIT Expat outside listed exceptions)",
+          "spdxExpression": "NOASSERTION",
+          "scopeZh": "根许可证声明：enterprise/ 之外且不属于第三方组件的 Chatwoot 自有内容按 MIT Expat；仓库整体是多许可证结构。",
+          "sourcePath": "LICENSE",
+          "sourceUrl": "https://raw.githubusercontent.com/chatwoot/chatwoot/0751175693f05e9ff05697dc74b212489f074518/LICENSE",
+          "localCopy": "./licenses/chatwoot-LICENSE.txt",
+          "sha256": "602d38a808315f221a5e72e2e90e40cb9300f09aa4b317a6a8f1a0c7a3d2175d"
+        },
+        {
+          "name": "Chatwoot Enterprise License",
+          "spdxExpression": "LicenseRef-Chatwoot-Enterprise",
+          "scopeZh": "仅适用于 enterprise/；保存此副本用于边界审计，该目录不在本项目采用范围内。",
+          "sourcePath": "enterprise/LICENSE",
+          "sourceUrl": "https://raw.githubusercontent.com/chatwoot/chatwoot/0751175693f05e9ff05697dc74b212489f074518/enterprise/LICENSE",
+          "localCopy": "./licenses/chatwoot-enterprise-LICENSE.txt",
+          "sha256": "4c7b8e19559f923835d564cd7830b7a8f5c46c65855dccca5203383782470207"
+        }
+      ],
+      "licenseConclusionZh": "仓库不是单一 MIT：enterprise/ 有独立限制性许可证。本项目将 Chatwoot 设为 reference-only，copiedFiles 必须保持为空，并明确排除 enterprise/。",
+      "verification": {
+        "method": "官方仓库 git ls-remote 默认分支 + GitHub Commit API + 锁定提交 raw 文件 SHA-256",
+        "branchRef": "refs/heads/develop",
+        "evidenceUrls": [
+          "https://github.com/chatwoot/chatwoot/tree/0751175693f05e9ff05697dc74b212489f074518",
+          "https://api.github.com/repos/chatwoot/chatwoot/commits/0751175693f05e9ff05697dc74b212489f074518"
+        ]
+      }
+    }
+  ]
+}

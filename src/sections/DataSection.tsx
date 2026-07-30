@@ -39,6 +39,24 @@ const chartData = [
   { day: '周五', views: 209 },
 ]
 
+const carouselSlides = [
+  {
+    src: `${import.meta.env.BASE_URL}images/carousel-mountain.jpg`,
+    alt: '雪山环绕的蓝色湖泊',
+    title: '雪山湖泊',
+  },
+  {
+    src: `${import.meta.env.BASE_URL}images/carousel-forest.jpg`,
+    alt: '阳光穿过茂密森林',
+    title: '林间晨光',
+  },
+  {
+    src: `${import.meta.env.BASE_URL}images/carousel-coast.jpg`,
+    alt: '夕阳下的礁石海岸',
+    title: '海岸日落',
+  },
+]
+
 const antdColumns = [
   { title: '姓名', dataIndex: 'name', key: 'name' },
   { title: '年龄', dataIndex: 'age', key: 'age', sorter: (a: { age: number }, b: { age: number }) => a.age - b.age },
@@ -177,18 +195,25 @@ export function DataSection() {
       </ComponentCard>
 
       <ComponentCard zh="轮播图" en="Carousel (Ant Design)" vertical>
-        <Carousel autoplay style={{ width: '100%' }}>
-          {['#1677ff', '#722ed1', '#eb2f96'].map((c, i) => (
-            <div key={c}>
-              <div
-                style={{ background: c }}
-                className="flex h-28 items-center justify-center rounded-lg text-sm font-medium text-white"
-              >
-                第 {i + 1} 张幻灯片
+        <div className="w-full min-w-0">
+          <Carousel autoplay style={{ width: '100%' }}>
+            {carouselSlides.map((slide) => (
+              <div key={slide.src}>
+                <div className="relative h-36 overflow-hidden rounded-lg">
+                  <img
+                    src={slide.src}
+                    alt={slide.alt}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-8 text-sm font-medium text-white">
+                    {slide.title}
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
-        </Carousel>
+            ))}
+          </Carousel>
+        </div>
       </ComponentCard>
 
       <ComponentCard zh="二维码 / 排版" en="QRCode / Typography (Ant Design)">

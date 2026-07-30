@@ -1,0 +1,372 @@
+import type { SupportChannel, SupportTicket, TicketStatus } from './types'
+
+export const CHANNELS: SupportChannel[] = [
+  '在线客服',
+  '企业微信',
+  '微信小程序',
+  '淘宝',
+  '抖音',
+]
+
+export const TICKET_STATUSES: TicketStatus[] = [
+  '待接入',
+  '处理中',
+  '待商家',
+  '待用户',
+  '已升级',
+  '已解决',
+]
+
+export const SUPPORT_TICKETS: SupportTicket[] = [
+  {
+    id: 'CS202607290184',
+    customer: {
+      name: '林晓彤',
+      level: '黑金会员',
+      phone: '138****6721',
+      city: '上海市',
+      joinedAt: '2022-11-08',
+      totalSpent: 28640.8,
+      serviceCount: 3,
+    },
+    channel: '微信小程序',
+    status: '处理中',
+    priority: '紧急',
+    subject: '生鲜订单配送延误，申请退款',
+    summary: '订单已超过承诺送达时间 96 分钟，用户希望确认退款范围与到账时间。',
+    lastMessage: '如果今天送不到，麻烦直接帮我退款。',
+    updatedAt: '14:32',
+    waitingMinutes: 8,
+    unread: 2,
+    assignee: '周宁',
+    tags: ['物流异常', '退款咨询', '高价值会员'],
+    messages: [
+      {
+        key: 'm-101',
+        author: 'customer',
+        content: '你好，我的生鲜订单显示 13:00 前送达，现在还没有骑手联系。',
+        time: '14:21',
+      },
+      {
+        key: 'm-102',
+        author: 'agent',
+        content: '您好，我正在帮您核实配送进度，请稍等一下。',
+        time: '14:23',
+      },
+      {
+        key: 'm-103',
+        author: 'customer',
+        content: '如果今天送不到，麻烦直接帮我退款。里面有冷藏食品，我担心品质。',
+        time: '14:32',
+      },
+    ],
+    order: {
+      id: 'SO2026072819360',
+      product: '夏日鲜果家庭装 × 1',
+      amount: 268,
+      placedAt: '2026-07-28 21:16',
+      paidAt: '2026-07-28 21:17',
+      logistics: '配送延误 · 骑手距门店 3.2 公里',
+      address: '上海市浦东新区张江路***号',
+      afterSaleStatus: '尚未发起售后',
+    },
+    aiDraft:
+      '林女士，非常抱歉让您久等了。我已核实该订单确实超过承诺送达时间。考虑到商品包含冷藏食品，我们可以立即为您发起全额退款 ¥268.00，预计原路退回后 1—3 个工作日到账。退款提交前还需要您确认：如果骑手随后送达，您可以直接拒收。是否现在为您办理？',
+    sources: [
+      {
+        key: 'fresh-refund',
+        title: '生鲜配送超时处理规范',
+        description: '知识库 · 2026-07-15 更新',
+        excerpt:
+          '含冷藏、冷冻商品的订单超过承诺送达时间 60 分钟，客服可主动提供全额退款或补发方案；执行退款前需提示用户拒收后续送达商品。',
+      },
+      {
+        key: 'refund-arrival',
+        title: '原路退款到账时效',
+        description: '支付中心 · 2026-06-30 更新',
+        excerpt:
+          '微信支付、支付宝退款提交成功后通常 1—3 个工作日原路到账；银行卡支付可能需要 3—7 个工作日。',
+      },
+      {
+        key: 'order-snapshot',
+        title: '订单 SO2026072819360',
+        description: '订单系统 · 14:33 同步',
+        excerpt:
+          '实付 ¥268.00，配送承诺时间为 2026-07-29 13:00，当前尚未完成配送，未发现历史退款记录。',
+      },
+    ],
+  },
+  {
+    id: 'CS202607290176',
+    customer: {
+      name: '陈嘉树',
+      level: '银卡会员',
+      phone: '186****0934',
+      city: '杭州市',
+      joinedAt: '2024-03-19',
+      totalSpent: 4386,
+      serviceCount: 1,
+    },
+    channel: '淘宝',
+    status: '待接入',
+    priority: '普通',
+    subject: '电子发票抬头填写错误',
+    summary: '用户已开具个人抬头发票，希望换开为公司抬头。',
+    lastMessage: '税号我已经发过来了，可以帮我重开吗？',
+    updatedAt: '14:28',
+    waitingMinutes: 12,
+    unread: 1,
+    assignee: '未分配',
+    tags: ['发票', '换开申请'],
+    messages: [
+      {
+        key: 'm-201',
+        author: 'customer',
+        content: '刚才申请发票时选错了个人抬头，能换成公司的吗？',
+        time: '14:24',
+      },
+      {
+        key: 'm-202',
+        author: 'customer',
+        content: '税号我已经发过来了，可以帮我重开吗？',
+        time: '14:28',
+      },
+    ],
+    order: {
+      id: 'SO2026072508421',
+      product: '人体工学办公椅 × 1',
+      amount: 1299,
+      placedAt: '2026-07-25 10:08',
+      paidAt: '2026-07-25 10:09',
+      logistics: '已签收 · 2026-07-27 16:45',
+      address: '浙江省杭州市西湖区文三路***号',
+      afterSaleStatus: '无售后记录',
+    },
+    aiDraft:
+      '陈先生，您好，可以为您申请换开发票。请您再次确认公司名称与纳税人识别号；原个人发票将先作废，换开后的电子发票预计在 24 小时内发送至订单绑定邮箱。涉及财务凭证变更，需要您确认信息后由我提交。',
+    sources: [
+      {
+        key: 'invoice-change',
+        title: '电子发票换开流程',
+        description: '财务知识库 · 2026-05-18 更新',
+        excerpt:
+          '电子发票开具后 30 天内可申请一次换开。需先作废原发票，并核验单位名称、纳税人识别号；换开通常在 24 小时内完成。',
+      },
+      {
+        key: 'invoice-order',
+        title: '订单 SO2026072508421 开票记录',
+        description: '发票系统 · 14:30 同步',
+        excerpt:
+          '2026-07-28 申请个人电子普通发票，当前状态为“已开具”，该订单尚无换开记录。',
+      },
+    ],
+    firstApprovalFails: true,
+  },
+  {
+    id: 'CS202607290161',
+    customer: {
+      name: '苏曼',
+      level: '金卡会员',
+      phone: '159****4482',
+      city: '成都市',
+      joinedAt: '2023-06-02',
+      totalSpent: 9682.5,
+      serviceCount: 4,
+      riskLabel: '近 30 天两次售后',
+    },
+    channel: '抖音',
+    status: '待商家',
+    priority: '普通',
+    subject: '直播间赠品漏发',
+    summary: '主商品已签收，直播间承诺的随单赠品未收到，等待商家核验活动名单。',
+    lastMessage: '赠品什么时候能补发呀？',
+    updatedAt: '14:15',
+    waitingMinutes: 25,
+    unread: 0,
+    assignee: '周宁',
+    tags: ['赠品漏发', '直播订单'],
+    messages: [
+      {
+        key: 'm-301',
+        author: 'customer',
+        content: '主商品收到了，但直播间说送的旅行装没有。',
+        time: '13:48',
+      },
+      {
+        key: 'm-302',
+        author: 'agent',
+        content: '已为您联系商家核验活动名单，预计今天 18:00 前反馈。',
+        time: '13:53',
+      },
+      {
+        key: 'm-303',
+        author: 'customer',
+        content: '好的，赠品什么时候能补发呀？',
+        time: '14:15',
+      },
+    ],
+    order: {
+      id: 'SO2026072303612',
+      product: '氨基酸洁面套装 × 2',
+      amount: 358,
+      placedAt: '2026-07-23 20:11',
+      paidAt: '2026-07-23 20:12',
+      logistics: '已签收 · 2026-07-26 11:32',
+      address: '四川省成都市武侯区天府三街***号',
+      afterSaleStatus: '商家核验中',
+    },
+    aiDraft:
+      '苏女士，您好，您的赠品补发申请仍在商家核验中，我们已再次催促，并会在今天 18:00 前给您明确结果。确认符合活动条件后，赠品将单独补发，您无需承担运费。给您带来不便，非常抱歉。',
+    sources: [
+      {
+        key: 'gift-policy',
+        title: '直播活动赠品漏发处理',
+        description: '渠道运营知识库 · 2026-07-01 更新',
+        excerpt:
+          '核验用户在活动名单内后，商家应在 48 小时内免费补发；核验期间客服需向用户提供明确反馈时间。',
+      },
+      {
+        key: 'merchant-record',
+        title: '商家协同记录',
+        description: '工单系统 · 13:52 更新',
+        excerpt: '已向品牌旗舰店发送活动资格核验请求，商家承诺 2026-07-29 18:00 前回复。',
+      },
+    ],
+  },
+  {
+    id: 'CS202607290142',
+    customer: {
+      name: '赵启航',
+      level: '普通会员',
+      phone: '177****5209',
+      city: '武汉市',
+      joinedAt: '2025-08-14',
+      totalSpent: 1268.9,
+      serviceCount: 2,
+    },
+    channel: '企业微信',
+    status: '待用户',
+    priority: '普通',
+    subject: '会员积分未到账',
+    summary: '订单已完成，活动赠送的双倍积分未到账，已请用户补充活动页面截图。',
+    lastMessage: '我晚点把截图发给你。',
+    updatedAt: '13:56',
+    waitingMinutes: 0,
+    unread: 0,
+    assignee: '方悦',
+    tags: ['会员积分', '待补充材料'],
+    messages: [
+      {
+        key: 'm-401',
+        author: 'customer',
+        content: '昨天买的东西说有双倍积分，但我的积分没有变。',
+        time: '13:42',
+      },
+      {
+        key: 'm-402',
+        author: 'agent',
+        content: '麻烦您提供一下活动页面截图，我帮您进一步核对。',
+        time: '13:46',
+      },
+      {
+        key: 'm-403',
+        author: 'customer',
+        content: '我晚点把截图发给你。',
+        time: '13:56',
+      },
+    ],
+    order: {
+      id: 'SO2026072709284',
+      product: '降噪蓝牙耳机 × 1',
+      amount: 899,
+      placedAt: '2026-07-27 09:28',
+      paidAt: '2026-07-27 09:28',
+      logistics: '已签收 · 2026-07-28 17:10',
+      address: '湖北省武汉市洪山区珞喻路***号',
+      afterSaleStatus: '无售后记录',
+    },
+    aiDraft:
+      '赵先生，好的，您方便时发送活动页面截图即可。收到后我们会核对活动资格与积分流水，通常会在 1 个工作日内给出处理结果。本次会话我会为您保留，无需重复说明情况。',
+    sources: [
+      {
+        key: 'points-policy',
+        title: '营销活动积分补发规范',
+        description: '会员中心 · 2026-04-22 更新',
+        excerpt:
+          '活动积分异常需核验用户资格、活动页面与订单完成状态。材料齐全后 1 个工作日内反馈，确认漏发后可人工补记。',
+      },
+    ],
+  },
+  {
+    id: 'CS202607290118',
+    customer: {
+      name: '郭敏',
+      level: '金卡会员',
+      phone: '133****7816',
+      city: '北京市',
+      joinedAt: '2021-09-30',
+      totalSpent: 15876.2,
+      serviceCount: 5,
+      riskLabel: '敏感话术预警',
+    },
+    channel: '在线客服',
+    status: '已升级',
+    priority: '紧急',
+    subject: '重复扣款，需要紧急核查',
+    summary: '用户反馈银行卡出现两笔同额扣款，工单已升级至支付专席。',
+    lastMessage: '银行短信确实有两笔，你们尽快查一下。',
+    updatedAt: '13:40',
+    waitingMinutes: 18,
+    unread: 1,
+    assignee: '支付专席',
+    tags: ['支付异常', '重复扣款', '已升级'],
+    messages: [
+      {
+        key: 'm-501',
+        author: 'customer',
+        content: '我只下了一单，银行卡却扣了两次钱。',
+        time: '13:25',
+      },
+      {
+        key: 'm-502',
+        author: 'agent',
+        content: '这类资金问题我们会优先处理，我已帮您升级给支付专席核查。',
+        time: '13:28',
+      },
+      {
+        key: 'm-503',
+        author: 'customer',
+        content: '银行短信确实有两笔，你们尽快查一下。',
+        time: '13:40',
+      },
+    ],
+    order: {
+      id: 'SO2026072901186',
+      product: '家用空气净化器 × 1',
+      amount: 2399,
+      placedAt: '2026-07-29 12:58',
+      paidAt: '2026-07-29 12:59',
+      logistics: '待出库',
+      address: '北京市朝阳区望京东路***号',
+      afterSaleStatus: '支付核查中',
+    },
+    aiDraft:
+      '郭女士，您好，我们已将该问题升级至支付专席优先核查。目前订单系统只记录到一笔 ¥2,399.00 的成功支付，另一笔可能是银行预授权占用。为保护您的资金安全，在核查完成前我们不会要求您再次支付。专席会在 30 分钟内通过当前会话反馈结果。',
+    sources: [
+      {
+        key: 'payment-check',
+        title: '疑似重复扣款应急流程',
+        description: '支付风控知识库 · 2026-07-20 更新',
+        excerpt:
+          '先核对支付流水数量，不得直接承诺退款。若平台仅有一笔成功流水，应提示可能存在预授权占用，并升级支付专席在 30 分钟内反馈。',
+      },
+      {
+        key: 'payment-snapshot',
+        title: '支付流水快照',
+        description: '支付中心 · 13:42 同步',
+        excerpt: '平台侧仅查询到一笔 ¥2,399.00 成功交易，交易号已脱敏；未发现第二笔成功入账。',
+      },
+    ],
+  },
+]
+
