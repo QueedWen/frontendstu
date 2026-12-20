@@ -15,6 +15,7 @@
 [![Arco Design](https://img.shields.io/badge/Arco%20Design-2.66-165DFF)](https://arco.design)
 [![MUI](https://img.shields.io/badge/MUI-9-007FFF?logo=mui&logoColor=white)](https://mui.com)
 [![Framer Motion](https://img.shields.io/badge/Framer%20Motion-12-FF0080?logo=framer&logoColor=white)](https://motion.dev)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 </div>
 
@@ -154,6 +155,10 @@ component-gallery/
 ## 🤝 贡献
 
 欢迎提交 Issue 和 PR！如果你有想看的组件或效果，也欢迎提出建议。
+
+## 📄 许可证
+
+本仓库原创代码、设计文档与演示内容采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（`LicenseRef-MITNC-1.0`）。第三方依赖、组件库与参考来源保持各自原有的上游许可证与署名不变（详见 [开源采用档案](docs/open-source/README.md)）。
 
 ---
 
